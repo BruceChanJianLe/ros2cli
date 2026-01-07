@@ -180,6 +180,9 @@ class TopicMessagePrototypeCompleter:
     def __call__(self, prefix, parsed_args, **kwargs):
         message = get_message(getattr(parsed_args, self.topic_type_key))
         yaml_snippet = "'" + message_to_yaml(message()) + "'"
+        # Zsh tab completion, swap : -> =
+        if ':' in yaml_snippet:
+            yaml_snippet = yaml_snippet.replace(":", "=")
         return [yaml_snippet]
 
 

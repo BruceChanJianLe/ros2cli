@@ -175,6 +175,13 @@ def publisher(
             values = values.replace("'", '')
             values = values.replace('^J', '\n')
 
+        # Zsh tab completion, swap = -> :
+        if '=' in values:
+            values = values.replace("=", ':')
+
+        if "'" in values:
+            values = values.replace("'", '')
+
         values_dictionary = yaml.safe_load(values)
 
     except (yaml.parser.ParserError, yaml.scanner.ScannerError):
